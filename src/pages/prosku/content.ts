@@ -24,10 +24,8 @@ export interface ProskuCopy {
   whyTitle: string;
   whyBody: string[];
   whyFigureLabel: string;
-  whyFigureValue: string;
+  whyFigures: { age: string; value: string }[];
   whyFigureUnit: string;
-  whyFigureNote: string;
-  whyFigureBreakdown: string;
   whyFootnote: string;
   servicesLabel: string;
   servicesTitle: string;
@@ -97,13 +95,13 @@ export const proskuCopy: Record<Lang, ProskuCopy> = {
       "令和6年10月から、認可外保育施設の保育料が無償化の対象となるには「認可外保育施設指導監督基準を満たす旨の証明書」が必要です。",
       "証明書がない施設に通う家庭は、原則として無償化を受けられません。",
     ],
-    whyFigureLabel: "中央区の例：3〜5歳児クラス（全世帯）",
-    whyFigureValue: "77,000",
-    whyFigureUnit: "円 / 月",
-    whyFigureNote: "国の給付と区の補助の合計（上限）",
-    whyFigureBreakdown: "施設等利用給付 40,300円 ＋ 中央区認可外保育施設保育料補助 36,700円",
-    whyFootnote:
-      "出典：中央区「認可外保育施設等における幼児教育・保育の無償化について」。対象・金額は自治体や年度によって異なります。",
+    whyFigureLabel: "江東区にお住まいの場合の上限（国＋区）",
+    whyFigures: [
+      { age: "3〜5歳", value: "77,000" },
+      { age: "0〜2歳", value: "80,000" },
+    ],
+    whyFigureUnit: "円（月額）",
+    whyFootnote: "出典：江東区「令和8年10月からの負担軽減」",
     servicesLabel: "What We Do",
     servicesTitle: "お任せいただけること",
     services: [
@@ -177,13 +175,13 @@ export const proskuCopy: Record<Lang, ProskuCopy> = {
       "Since October 2024, families at a Ninkagai (non-accredited) childcare facility can receive Japan's childcare fee subsidy only if the preschool holds a certificate showing it meets the national guidance and supervision standards.",
       "Without the certificate, families generally cannot receive the subsidy.",
     ],
-    whyFigureLabel: "Example: Chuo City, ages 3–5 classes (all households)",
-    whyFigureValue: "¥77,000",
+    whyFigureLabel: "Cap for Koto City residents (national + city)",
+    whyFigures: [
+      { age: "Ages 3–5", value: "¥77,000" },
+      { age: "Ages 0–2", value: "¥80,000" },
+    ],
     whyFigureUnit: "/ month",
-    whyFigureNote: "Combined national benefit and ward subsidy (maximum)",
-    whyFigureBreakdown: "National benefit ¥40,300 + Chuo City preschool fee subsidy ¥36,700",
-    whyFootnote:
-      "Source: Chuo City, 「認可外保育施設等における幼児教育・保育の無償化について」 (Japanese). Eligibility and amounts vary by municipality and fiscal year.",
+    whyFootnote: "Source: Koto City, 「令和8年10月からの負担軽減」 (Japanese)",
     servicesLabel: "What We Do",
     servicesTitle: "What you can hand over",
     services: [

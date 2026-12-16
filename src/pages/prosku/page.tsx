@@ -242,12 +242,17 @@ export default function ProskuPage() {
           <div className="lg:col-span-5">
             <div className="rounded-2xl bg-background-50 p-8 md:p-10">
               <div className="font-eng-label text-[10px] text-secondary-700">{t.whyFigureLabel}</div>
-              <div className="mt-4 flex items-baseline flex-wrap gap-2">
-                <span className="font-heading text-5xl md:text-6xl font-semibold text-secondary-900">{t.whyFigureValue}</span>
-                <span className="text-sm text-foreground-700">{t.whyFigureUnit}</span>
-              </div>
-              <p className="mt-3 text-sm font-semibold text-foreground-800">{t.whyFigureNote}</p>
-              <p className="mt-2 text-xs text-foreground-700 leading-relaxed">{t.whyFigureBreakdown}</p>
+              <dl className="mt-4 space-y-3">
+                {t.whyFigures.map((f) => (
+                  <div key={f.age} className="flex items-baseline flex-wrap gap-x-3 gap-y-1">
+                    <dt className="w-16 shrink-0 text-sm font-semibold text-foreground-800">{f.age}</dt>
+                    <dd className="flex items-baseline gap-2">
+                      <span className="font-heading text-4xl md:text-5xl font-semibold text-secondary-900">{f.value}</span>
+                      <span className="text-sm text-foreground-700">{t.whyFigureUnit}</span>
+                    </dd>
+                  </div>
+                ))}
+              </dl>
               <p className="mt-6 pt-5 border-t border-background-200 text-[11px] text-foreground-500 leading-relaxed">{t.whyFootnote}</p>
             </div>
           </div>
