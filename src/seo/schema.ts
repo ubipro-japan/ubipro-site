@@ -119,12 +119,6 @@ export function buildSchema(pathname: string): object[] {
     string,
     { name: string; description: string; breadcrumb: string }
   > = {
-    "/tokutei": {
-      name: "特定商取引法に基づく表記",
-      description:
-        "UbiPro Inc.の特定商取引法に基づく表記。販売事業者、所在地、連絡先、提供サービス、販売価格、支払方法、返品・キャンセルポリシー等を掲載しています。",
-      breadcrumb: "特定商取引法に基づく表記",
-    },
     "/privacy": {
       name: "プライバシーポリシー",
       description:

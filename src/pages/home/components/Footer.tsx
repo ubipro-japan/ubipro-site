@@ -26,7 +26,6 @@ const columns = [
     links: [
       { ja: "利用規約", en: "Terms of Service", href: "/terms" },
       { ja: "プライバシーポリシー", en: "Privacy Policy", href: "/privacy" },
-      { ja: "特定商取引法に基づく表記", en: "Specified Commercial Transactions Act", href: "/tokutei" },
     ],
   },
 ];
@@ -144,7 +143,6 @@ export default function Footer() {
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[11px] text-background-100/60">
             <Link to="/terms" className="hover:text-accent-400 transition cursor-pointer">利用規約</Link>
             <Link to="/privacy" className="hover:text-accent-400 transition cursor-pointer">プライバシーポリシー</Link>
-            <Link to="/tokutei" className="hover:text-accent-400 transition cursor-pointer">特定商取引法に基づく表記</Link>
             <Link to="/#contact" className="hover:text-accent-400 transition cursor-pointer">お問い合わせ</Link>
           </div>
         </div>

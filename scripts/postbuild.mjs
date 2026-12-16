@@ -5,7 +5,6 @@ import { dirname, join } from "node:path";
 
 const outDir = "out";
 const routes = [
-  "tokutei",
   "privacy",
   "terms",
   "services/pro-estate",

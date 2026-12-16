@@ -41,20 +41,6 @@ export const routeSeo: RouteSeoConfig[] = [
     sitemapInclude: true,
   },
   {
-    path: "/tokutei",
-    title: "特定商取引法に基づく表記｜UbiPro（Tokyo Consulting Group）",
-    description:
-      "UbiPro Inc.の特定商取引法に基づく表記ページです。販売事業者、運営責任者、所在地、連絡先、提供サービス内容、販売価格、代金の支払時期・方法、サービス提供の時期、返品・キャンセルについて掲載しています。",
-    keywords:
-      "UbiPro,特定商取引法,特定商取引法に基づく表記,販売事業者,Tokyo Consulting Group",
-    ogType: "website",
-    ogImage: OG_IMAGE_URL,
-    public: true,
-    authRequired: false,
-    indexable: true,
-    sitemapInclude: true,
-  },
-  {
     path: "/privacy",
     title: "プライバシーポリシー｜UbiPro（Tokyo Consulting Group）",
     description:
