@@ -204,14 +204,14 @@ export const proskuCopy: Record<Lang, ProskuCopy> = {
     pricingTitle: "Pricing",
     plans: [
       { name: "Readiness Review", price: "¥50,000", unit: "", note: "excl. tax · one-time", desc: "We review your documents, records and schedule, and summarize gaps and priorities." },
-      { name: "Annual Compliance Admin", price: "From ¥150,000", unit: "/ month", note: "excl. tax · quoted based on school size", desc: "Ongoing support, from the compliance calendar to monthly records and English reports." },
+      { name: "Annual Compliance Admin", price: "From ¥150,000", unit: "/ month", note: "excl. tax · quoted based on preschool size", desc: "Ongoing support, from the compliance calendar to monthly records and English reports." },
     ],
     formLabel: "Free Consultation",
     formTitle: "Free 30-minute online consultation",
     formLead: "Tell us where you are, and we will suggest where to start, in English or Japanese.",
     form: {
       name: "Name",
-      facility: "School / company name",
+      facility: "Preschool / company name",
       email: "Email",
       phone: "Phone",
       language: "Preferred language",
