@@ -22,18 +22,40 @@ const noindex = new Set(["prosku-offer"]);
 const SITE = "https://ubipro.net";
 const index = join(outDir, "index.html");
 const html = readFileSync(index, "utf8");
+
+// Per-page title and description, read from src/seo/routes.ts so that search
+// engines see the right text before any JavaScript runs.
+const seoSrc = readFileSync("src/seo/routes.ts", "utf8");
+const seo = {};
+for (const m of seoSrc.matchAll(/path:\s*"([^"]+)",\s*title:\s*"([^"]+)",\s*description:\s*"([^"]+)"/g)) {
+  seo[m[1].replace(/^\//, "")] = { title: m[2], description: m[3] };
+}
+const esc = (v) => v.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+function withSeo(page, meta) {
+  if (!meta) return page;
+  const t = esc(meta.title);
+  const d = esc(meta.description);
+  return page
+    .replace(/<title>[^<]*<\/title>/, `<title>${t}</title>`)
+    .replace(/(<meta name="description" content=")[^"]*(")/, `$1${d}$2`)
+    .replace(/(<meta property="og:title" content=")[^"]*(")/, `$1${t}$2`)
+    .replace(/(<meta property="og:description" content=")[^"]*(")/, `$1${d}$2`)
+    .replace(/(<meta name="twitter:title" content=")[^"]*(")/, `$1${t}$2`)
+    .replace(/(<meta name="twitter:description" content=")[^"]*(")/, `$1${d}$2`);
+}
 for (const route of routes) {
   // "privacy" -> out/privacy.html (GitHub Pages serves it at /privacy)
   const file = join(outDir, `${route}.html`);
   mkdirSync(dirname(file), { recursive: true });
   // Each page points search engines to its own URL (not the top page).
   const pageUrl = `${SITE}/${route}`;
-  let pageHtml = html
+  let pageHtml = withSeo(html, seo[route])
     .replace(/(<link rel="canonical" href=")[^"]*(")/, `$1${pageUrl}$2`)
     .replace(/(<meta property="og:url" content=")[^"]*(")/, `$1${pageUrl}$2`);
   if (noindex.has(route)) {
     pageHtml = pageHtml.replace("</head>", `  <meta name="robots" content="noindex, follow">\n  </head>`);
   }
+  if (!seo[route]) console.warn(`postbuild: no SEO entry for ${route}`);
   writeFileSync(file, pageHtml);
 }
 // Moved pages: a small HTML that sends visitors and search engines to the new URL.
