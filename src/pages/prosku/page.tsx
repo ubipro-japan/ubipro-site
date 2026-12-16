@@ -8,8 +8,7 @@ const SUBMIT_URL = "https://api.web3forms.com/submit";
 // Web3Forms access key registered to prosku_info@ubipro.net.
 // Web3Forms delivers each key's submissions to the email it was registered with,
 // so this must be a separate key from the main contact form.
-// TODO: set the key issued for prosku_info@ubipro.net before publishing.
-const PROSKU_WEB3FORMS_ACCESS_KEY = "";
+const PROSKU_WEB3FORMS_ACCESS_KEY = "6e101580-8e00-41c1-953d-bc3e1a29f74f";
 
 const inputClass =
   "w-full h-11 px-4 rounded-md border border-background-300 bg-background-50 text-sm text-foreground-900 focus:outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-200";
