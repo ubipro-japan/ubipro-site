@@ -85,6 +85,19 @@ export const routeSeo: RouteSeoConfig[] = [
     sitemapInclude: true,
   },
   {
+    path: "/prosku-offer",
+    title: "PROSKU｜日本の行政事務から離れてスクール運営に集中する｜UbiPro",
+    description:
+      "英語で運営する認可外保育施設（インターナショナルプリスクール）向けの行政事務サポート。このページからのお問い合わせ・お申し込みは初回10%オフ。",
+    keywords: "PROSKU,インターナショナルプリスクール,認可外保育施設,立入調査,行政事務,UbiPro",
+    ogType: "website",
+    ogImage: OG_IMAGE_URL,
+    public: true,
+    authRequired: false,
+    indexable: false,
+    sitemapInclude: false,
+  },
+  {
     path: "/services/pro-estate",
     title: "不動産管理 PRO ESTATE｜売買・賃貸管理｜UbiPro",
     description:

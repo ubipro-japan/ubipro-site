@@ -8,12 +8,16 @@ const routes = [
   "privacy",
   "terms",
   "prosku",
+  "prosku-offer",
   "services/pro-estate",
   "services/marketing-quest",
   "services/enghouse",
   "services/prodesign",
   "services/pro-online",
 ];
+
+// Pages shared only by direct link (e.g. sales emails): keep them out of search results.
+const noindex = new Set(["prosku-offer"]);
 
 const SITE = "https://ubipro.net";
 const index = join(outDir, "index.html");
@@ -24,9 +28,12 @@ for (const route of routes) {
   mkdirSync(dirname(file), { recursive: true });
   // Each page points search engines to its own URL (not the top page).
   const pageUrl = `${SITE}/${route}`;
-  const pageHtml = html
+  let pageHtml = html
     .replace(/(<link rel="canonical" href=")[^"]*(")/, `$1${pageUrl}$2`)
     .replace(/(<meta property="og:url" content=")[^"]*(")/, `$1${pageUrl}$2`);
+  if (noindex.has(route)) {
+    pageHtml = pageHtml.replace("</head>", `  <meta name="robots" content="noindex, follow">\n  </head>`);
+  }
   writeFileSync(file, pageHtml);
 }
 // Moved pages: a small HTML that sends visitors and search engines to the new URL.

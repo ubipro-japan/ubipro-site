@@ -199,12 +199,13 @@ const sections: Section[] = [
   },
 ];
 
-export default function PrivacyPage() {
+export default function PrivacyPage({ embedded = false }: { embedded?: boolean }) {
   return (
-    <main className="min-h-screen bg-background-50 text-foreground-900">
-      <Header />
+    <main className={embedded ? "bg-background-50 text-foreground-900" : "min-h-screen bg-background-50 text-foreground-900"}>
+      {!embedded && <Header />}
 
       {/* Hero */}
+      {!embedded && (
       <section className="relative bg-secondary-900 pt-32 pb-20 overflow-hidden">
         <div className="absolute inset-0 ubi-grid-bg opacity-20" />
         <div className="absolute top-0 right-0 w-[500px] h-[500px] rounded-full bg-accent-500/10 blur-[120px]" />
@@ -223,6 +224,7 @@ export default function PrivacyPage() {
           </div>
         </div>
       </section>
+      )}
 
       {/* Introduction */}
       <section className="relative py-12 md:py-16">
@@ -278,7 +280,7 @@ export default function PrivacyPage() {
         </div>
       </section>
 
-      <Footer />
+      {!embedded && <Footer />}
     </main>
   );
 }

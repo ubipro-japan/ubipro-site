@@ -5,6 +5,7 @@ import PrivacyPage from "@/pages/legal/Privacy";
 import TermsPage from "@/pages/legal/Terms";
 import ServiceDetailPage from "@/pages/services/page";
 import ProskuPage from "@/pages/prosku/page";
+import ProskuOfferPage from "@/pages/prosku/offer/page";
 
 const routes: RouteObject[] = [
   {
@@ -14,6 +15,11 @@ const routes: RouteObject[] = [
   {
     path: "/prosku",
     element: <ProskuPage />,
+  },
+  {
+    // Sales-email landing page (not indexed, not in the sitemap)
+    path: "/prosku-offer",
+    element: <ProskuOfferPage />,
   },
   {
     // Old PROSKU page moved to /prosku

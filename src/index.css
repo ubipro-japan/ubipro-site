@@ -156,3 +156,36 @@ section[id] {
     linear-gradient(90deg, oklch(var(--primary-900) / 0.06) 1px, transparent 1px);
   background-size: 48px 48px;
 }
+/* PROSKU offer LP (/prosku-offer) decorative motion */
+@keyframes lp-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes lp-wiggle {
+  0%, 100% { transform: rotate(-6deg) scale(1); }
+  50% { transform: rotate(4deg) scale(1.04); }
+}
+@keyframes lp-draw {
+  from { stroke-dashoffset: 320; }
+  to { stroke-dashoffset: 0; }
+}
+.lp-float { animation: lp-float 6s ease-in-out infinite; }
+.lp-float-slow { animation: lp-float 7s ease-in-out infinite; }
+.lp-wiggle { animation: lp-wiggle 4s ease-in-out infinite; }
+.lp-draw { stroke-dasharray: 320; animation: lp-draw 1.2s 0.6s ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  .lp-float, .lp-float-slow, .lp-wiggle, .lp-draw { animation: none; }
+}
+
+/* PROSKU LP: break Japanese text at natural phrase boundaries */
+.lp-ja {
+  line-break: strict;
+  text-wrap: pretty;
+}
+.lp-ja :is(p, h1, h2, h3, li, span, div) {
+  word-break: auto-phrase;
+  overflow-wrap: anywhere;
+}
+.lp-ja :is(h1, h2, h3, p) {
+  text-wrap: balance;
+}
