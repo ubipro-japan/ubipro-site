@@ -525,10 +525,10 @@ export default function ProskuOfferPage() {
                 className={`absolute inset-0 w-full h-full object-cover transition-all duration-700 ${after ? "opacity-0 scale-105" : "opacity-100 scale-100 grayscale-[40%]"}`}
               />
               <img
-                src={`${IMG}/classroom.jpg`}
+                src={`${IMG}/classroom-uniform.webp`}
                 alt={t.baImageAfterAlt}
                 loading="lazy"
-                className={`absolute inset-0 w-full h-full object-cover transition-all duration-700 ${after ? "opacity-100 scale-100" : "opacity-0 scale-105"}`}
+                className={`absolute inset-0 w-full h-full object-cover object-[50%_30%] transition-all duration-700 ${after ? "opacity-100 scale-100" : "opacity-0 scale-105"}`}
               />
               <span className={`absolute top-4 left-4 rounded-full px-4 py-1.5 text-xs font-bold shadow ${after ? "bg-[#17A99A] text-white" : "bg-[#8A8DA8] text-white"}`}>
                 {after ? t.baAfter : t.baBefore}
