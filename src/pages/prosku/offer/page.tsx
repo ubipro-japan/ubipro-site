@@ -573,7 +573,7 @@ export default function ProskuOfferPage() {
                   <article className={`group h-full rounded-3xl overflow-hidden bg-white shadow-[0_24px_50px_-24px_rgba(20,22,80,0.6)] ${i % 2 ? "xl:translate-y-6" : ""}`}>
                     <div className="relative h-48">
                       <div className="absolute inset-0 overflow-hidden">
-                        {v.image && <img src={v.image} alt={v.imageAlt ?? ""} loading="lazy" className="w-full h-full object-cover transition duration-700 group-hover:scale-110" />}
+                        {v.image && <img src={v.image} alt={v.imageAlt ?? ""} loading="lazy" style={{ objectPosition: v.imagePos ?? "50% 25%" }} className="w-full h-full object-cover transition duration-700 group-hover:scale-110" />}
                       </div>
                       <div className={`absolute -bottom-6 left-5 w-14 h-14 rounded-2xl ${a.bar} text-white flex items-center justify-center shadow-lg`}>
                         <i className={`${v.icon} text-2xl`} />

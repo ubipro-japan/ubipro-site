@@ -15,6 +15,7 @@ interface Card {
   desc: string;
   image?: string;
   imageAlt?: string;
+  imagePos?: string;
 }
 
 export interface OfferCopy {
@@ -204,29 +205,31 @@ export const offerCopy: Record<Lang, OfferCopy> = {
     vision: [
       {
         icon: "ri-lightbulb-flash-line",
-        image: "/images/prosku-offer/owner.jpg",
-        imageAlt: "笑顔でノートパソコンに向かう女性",
+        image: "/images/prosku-offer/vision-owner.webp",
+        imageAlt: "明るい教室でノートパソコンに向かい授業を計画する女性",
         title: "教育を磨くオーナーに",
         desc: "カリキュラムや教育方針を考える時間が、書類の確認に奪われなくなります。",
       },
       {
         icon: "ri-team-line",
-        image: "/images/prosku-offer/team.jpg",
-        imageAlt: "粘土遊びをする先生と子どもたち",
+        image: "/images/prosku-offer/vision-team.webp",
+        imageAlt: "笑顔で子どもと一緒に絵を描く先生",
         title: "先生が保育に集中できるチームに",
         desc: "先生たちが慣れない日本語の書類に追われず、子どもと向き合えます。",
       },
       {
         icon: "ri-parent-line",
-        image: "/images/prosku-offer/parent.jpg",
-        imageAlt: "子どもと手をつないで歩く母親",
+        image: "/images/prosku-offer/vision-parent.webp",
+        imagePos: "50% 8%",
+        imageAlt: "笑顔で話す先生と保護者、そばに立つ女の子",
         title: "保護者に信頼されるスクールに",
         desc: "証明書や無償化の質問にも、落ち着いて答えられるようになります。",
       },
       {
         icon: "ri-rocket-2-line",
-        image: "/images/prosku-offer/children.jpg",
-        imageAlt: "おもちゃで遊ぶ子どもたち",
+        image: "/images/prosku-offer/vision-space.webp",
+        imagePos: "50% 70%",
+        imageAlt: "窓から光が入る明るい保育室",
         title: "次の一手を考えられる余裕を",
         desc: "新しいクラスや次の拠点など、スクールの未来を考える時間が生まれます。",
       },
@@ -435,29 +438,31 @@ export const offerCopy: Record<Lang, OfferCopy> = {
     vision: [
       {
         icon: "ri-lightbulb-flash-line",
-        image: "/images/prosku-offer/owner.jpg",
-        imageAlt: "A woman smiling as she works on her laptop",
+        image: "/images/prosku-offer/vision-owner.webp",
+        imageAlt: "A woman planning lessons on her laptop in a bright classroom",
         title: "An owner who shapes the teaching",
         desc: "Time for curriculum and educational vision no longer goes to checking documents.",
       },
       {
         icon: "ri-team-line",
-        image: "/images/prosku-offer/team.jpg",
-        imageAlt: "A teacher doing a clay activity with children",
+        image: "/images/prosku-offer/vision-team.webp",
+        imageAlt: "A smiling teacher drawing together with a child",
         title: "Teachers focused on children",
         desc: "Your teachers are not pulled into unfamiliar Japanese paperwork.",
       },
       {
         icon: "ri-parent-line",
-        image: "/images/prosku-offer/parent.jpg",
-        imageAlt: "A mother walking hand in hand with her child",
+        image: "/images/prosku-offer/vision-parent.webp",
+        imagePos: "50% 8%",
+        imageAlt: "A teacher and a parent talking with a smile, with a girl beside them",
         title: "A school parents trust",
         desc: "Questions about the certificate and the fee subsidy get calm, clear answers.",
       },
       {
         icon: "ri-rocket-2-line",
-        image: "/images/prosku-offer/children.jpg",
-        imageAlt: "Children playing with toys",
+        image: "/images/prosku-offer/vision-space.webp",
+        imagePos: "50% 70%",
+        imageAlt: "A bright preschool room with daylight",
         title: "Room to plan what's next",
         desc: "A new class or another campus: you have time to think about the future.",
       },
