@@ -1,9 +1,9 @@
 import { Link } from "react-router-dom";
-import type { ServiceContent } from "@/pages/services/serviceContent";
+import type { RelatedService, ServiceContent } from "@/pages/services/serviceContent";
 
 interface ServiceRelatedProps {
   service: ServiceContent;
-  related: ServiceContent[];
+  related: RelatedService[];
 }
 
 export default function ServiceRelated({ service, related }: ServiceRelatedProps) {
@@ -53,7 +53,7 @@ export default function ServiceRelated({ service, related }: ServiceRelatedProps
               {related.map((item) => (
                 <li key={item.id}>
                   <Link
-                    to={`/services/${item.id}`}
+                    to={item.href}
                     className="group flex items-center gap-4 rounded-lg border border-background-50/15 hover:border-accent-400/60 px-4 py-3.5 transition cursor-pointer"
                   >
                     <span className="w-9 h-9 rounded-md bg-background-50/10 text-primary-200 flex items-center justify-center flex-shrink-0">

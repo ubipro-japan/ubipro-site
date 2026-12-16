@@ -1,14 +1,24 @@
-import type { RouteObject } from "react-router-dom";
+import { Navigate, type RouteObject } from "react-router-dom";
 import NotFound from "../pages/NotFound";
 import Home from "../pages/home/page";
 import PrivacyPage from "@/pages/legal/Privacy";
 import TermsPage from "@/pages/legal/Terms";
 import ServiceDetailPage from "@/pages/services/page";
+import ProskuPage from "@/pages/prosku/page";
 
 const routes: RouteObject[] = [
   {
     path: "/",
     element: <Home />,
+  },
+  {
+    path: "/prosku",
+    element: <ProskuPage />,
+  },
+  {
+    // Old PROSKU page moved to /prosku
+    path: "/services/prosku",
+    element: <Navigate to="/prosku" replace />,
   },
   {
     path: "/services/:slug",

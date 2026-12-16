@@ -20,14 +20,15 @@ export const groupServices = [
     brand: "PROSKU",
     nameJa: "保育専門事務",
     nameEn: "Nursery Back-Office",
-    taglineJa: "看護師資格スタッフによる保育施設向け事務支援",
-    taglineEn: "Nurse-led administrative support for nurseries",
+    taglineJa: "英語系プリスクール向け 行政事務サポート",
+    taglineEn: "Compliance admin support for English-language preschools",
     descriptionJa:
-      "認可・認証保育所の運営に精通した看護師資格保持者が、労務・登降園管理・保護者対応・保健業務など保育現場特有の事務をまるごと巻き取ります。",
+      "英語で運営する認可外保育施設（インターナショナルプリスクール）向けに、立入調査の準備・届出・毎月の記録など、日本の行政事務を英語での報告つきで支援します。",
     descriptionEn:
-      "Registered-nurse operators take over labor, attendance, parent communication and health administration unique to childcare sites.",
+      "For English-language preschools in Japan: support with inspections, notifications and monthly records, with reports to owners in English.",
     icon: "ri-parent-line",
     accent: "secondary",
+    href: "/prosku",
   },
   {
     id: "marketing-quest",

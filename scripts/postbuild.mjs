@@ -7,8 +7,8 @@ const outDir = "out";
 const routes = [
   "privacy",
   "terms",
+  "prosku",
   "services/pro-estate",
-  "services/prosku",
   "services/marketing-quest",
   "services/enghouse",
   "services/prodesign",
@@ -29,6 +29,20 @@ for (const route of routes) {
     .replace(/(<meta property="og:url" content=")[^"]*(")/, `$1${pageUrl}$2`);
   writeFileSync(file, pageHtml);
 }
+// Moved pages: a small HTML that sends visitors and search engines to the new URL.
+const redirects = { "services/prosku": "prosku" };
+for (const [from, to] of Object.entries(redirects)) {
+  const file = join(outDir, `${from}.html`);
+  mkdirSync(dirname(file), { recursive: true });
+  const target = `${SITE}/${to}`;
+  writeFileSync(
+    file,
+    `<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><title>Redirecting…</title>` +
+      `<link rel="canonical" href="${target}"><meta name="robots" content="noindex">` +
+      `<meta http-equiv="refresh" content="0; url=/${to}"></head>` +
+      `<body><a href="/${to}">${target}</a></body></html>`
+  );
+}
 // Unknown URLs fall back to the app, which shows its own "not found" page.
 copyFileSync(index, join(outDir, "404.html"));
-console.log(`postbuild: created ${routes.length} page copies + 404.html`);
+console.log(`postbuild: created ${routes.length} page copies, ${Object.keys(redirects).length} redirects + 404.html`);

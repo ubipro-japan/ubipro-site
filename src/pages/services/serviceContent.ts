@@ -1,9 +1,9 @@
 import { proEstate } from "@/mocks/serviceDetails/proEstate";
-import { prosku } from "@/mocks/serviceDetails/prosku";
 import { marketingQuest } from "@/mocks/serviceDetails/marketingQuest";
 import { enghouse } from "@/mocks/serviceDetails/enghouse";
 import { prodesign } from "@/mocks/serviceDetails/prodesign";
 import { proOnline } from "@/mocks/serviceDetails/proOnline";
+import { groupServices } from "@/mocks/services";
 
 export interface ServiceStat {
   value: string;
@@ -87,7 +87,6 @@ export interface ServiceContent {
 
 export const serviceCatalog: ServiceContent[] = [
   proEstate,
-  prosku,
   marketingQuest,
   enghouse,
   prodesign,
@@ -98,8 +97,25 @@ export function getServiceContent(slug: string): ServiceContent | undefined {
   return serviceCatalog.find((service) => service.id === slug);
 }
 
-export function getRelatedServices(service: ServiceContent): ServiceContent[] {
+export interface RelatedService {
+  id: string;
+  brand: string;
+  nameJa: string;
+  icon: string;
+  href: string;
+}
+
+// Related links come from the group list so that services with their own
+// page (e.g. PROSKU at /prosku) link to it.
+export function getRelatedServices(service: ServiceContent): RelatedService[] {
   return service.related
-    .map((id) => serviceCatalog.find((item) => item.id === id))
-    .filter((item): item is ServiceContent => Boolean(item));
+    .map((id) => groupServices.find((item) => item.id === id))
+    .filter((item): item is (typeof groupServices)[number] => Boolean(item))
+    .map((item) => ({
+      id: item.id,
+      brand: item.brand,
+      nameJa: item.nameJa,
+      icon: item.icon,
+      href: item.href ?? `/services/${item.id}`,
+    }));
 }

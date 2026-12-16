@@ -71,12 +71,12 @@ export const routeSeo: RouteSeoConfig[] = [
     lastmod: "2026-07-23",
   },
   {
-    path: "/services/pro-estate",
-    title: "不動産管理 PRO ESTATE｜売買・賃貸管理｜UbiPro",
+    path: "/prosku",
+    title: "PROSKU｜インターナショナルプリスクールの行政事務サポート｜UbiPro",
     description:
-      "UbiProの不動産管理事業PRO ESTATEのご紹介。都心マンション・投資用物件・法人社宅の売買仲介から賃貸管理、資産診断、出口戦略の設計まで一貫対応。宅地建物取引士が在籍し、月次レポートで運用状況を可視化します。",
+      "英語で運営する認可外保育施設（インターナショナルプリスクール）向けに、立入調査の準備、運営状況報告・届出の準備、毎月の記録、保護者向け提供証明書の作成事務など、日本の行政事務を英語での報告つきで支援します。",
     keywords:
-      "PRO ESTATE,不動産管理,賃貸管理,売買仲介,資産診断,法人社宅,東京,港区,UbiPro",
+      "PROSKU,インターナショナルプリスクール,認可外保育施設,立入調査,指導監督基準,証明書,保育料無償化,行政事務,英語,UbiPro",
     ogType: "website",
     ogImage: OG_IMAGE_URL,
     public: true,
@@ -85,11 +85,12 @@ export const routeSeo: RouteSeoConfig[] = [
     sitemapInclude: true,
   },
   {
-    path: "/services/prosku",
-    title: "保育専門事務 PROSKU｜看護師による事務支援｜UbiPro",
+    path: "/services/pro-estate",
+    title: "不動産管理 PRO ESTATE｜売買・賃貸管理｜UbiPro",
     description:
-      "UbiProの保育専門事務PROSKU。看護師資格を持つスタッフが、認可・認証保育所の登降園管理、労務、保護者対応、保健業務を代行します。事務工数を平均42%削減し、保育士が子どもと向き合う時間を取り戻します。",
-    keywords: "PROSKU,保育専門事務,保育所,事務代行,看護師,登降園管理,保育士,UbiPro",
+      "UbiProの不動産管理事業PRO ESTATEのご紹介。都心マンション・投資用物件・法人社宅の売買仲介から賃貸管理、資産診断、出口戦略の設計まで一貫対応。宅地建物取引士が在籍し、月次レポートで運用状況を可視化します。",
+    keywords:
+      "PRO ESTATE,不動産管理,賃貸管理,売買仲介,資産診断,法人社宅,東京,港区,UbiPro",
     ogType: "website",
     ogImage: OG_IMAGE_URL,
     public: true,

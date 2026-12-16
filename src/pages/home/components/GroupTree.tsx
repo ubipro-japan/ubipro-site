@@ -131,7 +131,7 @@ export default function GroupTree() {
                       Group of UbiPro
                     </div>
                     <Link
-                      to={`/services/${s.id}`}
+                      to={s.href ?? `/services/${s.id}`}
                       className={`inline-flex items-center gap-1 text-xs font-semibold ${c.text} hover:underline cursor-pointer whitespace-nowrap`}
                     >
                       詳細を見る <i className="ri-arrow-right-line" />

@@ -40,7 +40,7 @@ export default function Footer() {
           {groupServices.map((s) => (
             <Link
               key={s.id}
-              to={`/services/${s.id}`}
+              to={s.href ?? `/services/${s.id}`}
               className="group flex items-center gap-2 text-xs text-background-100/80 hover:text-accent-400 transition cursor-pointer whitespace-nowrap"
             >
               <i className={`${s.icon} text-[13px] text-primary-300 group-hover:text-accent-400`} />
