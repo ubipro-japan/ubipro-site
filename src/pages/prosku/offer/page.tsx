@@ -376,7 +376,7 @@ export default function ProskuOfferPage() {
                 aria-hidden="true"
               />
             </div>
-            <div className="absolute -left-2 md:-left-8 top-6 md:top-10 lp-float-slow">
+            <div className="absolute -right-2 bottom-8 md:bottom-auto md:right-auto md:-left-8 md:top-10 lp-float-slow">
               <div className="flex items-center gap-3 rounded-2xl bg-white px-4 py-3 shadow-xl">
                 <span className="w-9 h-9 rounded-full bg-[#E4F7EE] text-[#12897C] flex items-center justify-center">
                   <i className="ri-mail-check-line text-lg" />
@@ -387,7 +387,7 @@ export default function ProskuOfferPage() {
                 </div>
               </div>
             </div>
-            <div className="absolute -right-2 md:-right-6 bottom-8 md:bottom-12 lp-float-slow" style={{ animationDelay: "1.5s" }}>
+            <div className="hidden md:block absolute -right-2 md:-right-6 bottom-8 md:bottom-12 lp-float-slow" style={{ animationDelay: "1.5s" }}>
               <div className="flex items-center gap-3 rounded-2xl bg-white px-4 py-3 shadow-xl">
                 <span className="w-9 h-9 rounded-full bg-[#FFEDEB] text-[#E85547] flex items-center justify-center">
                   <i className="ri-calendar-check-line text-lg" />
