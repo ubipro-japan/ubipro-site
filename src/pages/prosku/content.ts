@@ -30,9 +30,6 @@ export interface ProskuCopy {
   servicesLabel: string;
   servicesTitle: string;
   services: Item[];
-  strengthsLabel: string;
-  strengthsTitle: string;
-  strengths: Item[];
   pricingLabel: string;
   pricingTitle: string;
   plans: {
@@ -119,12 +116,6 @@ export const proskuCopy: Record<Lang, ProskuCopy> = {
       { icon: "ri-bill-line", title: "保護者向け提供証明書・請求書の発行", desc: "施設名義で発行する提供証明書と請求書の作成事務を支援します。" },
       { icon: "ri-mail-check-line", title: "オーナーへの英語での報告", desc: "進み具合と、判断していただきたい点を英語でまとめます。" },
     ],
-    strengthsLabel: "Our Strengths",
-    strengthsTitle: "担当者の強み",
-    strengths: [
-      { icon: "ri-nurse-line", title: "看護師資格をもつスタッフが担当", desc: "健康観察・感染症・アレルギーなど、保健まわりの記録にも対応します。" },
-      { icon: "ri-building-2-line", title: "英語系認可外保育施設での実務経験", desc: "都内の英語系認可外保育施設で3年間、運営事務と立入調査対応を担当しました。" },
-    ],
     pricingLabel: "Pricing",
     pricingTitle: "料金",
     plans: [
@@ -145,7 +136,7 @@ export const proskuCopy: Record<Lang, ProskuCopy> = {
         unit: "円〜 / 月",
         note: "税別",
         desc: "立入調査や届出まで、行政事務をまとめて任せたい園に。",
-        features: ["ライトの内容すべて", "立入調査の準備", "運営状況報告・届出の準備", "提供証明書・請求書の発行支援", "保健記録の整備（看護師資格をもつスタッフ）"],
+        features: ["ライトの内容すべて", "立入調査の準備", "運営状況報告・届出の準備", "提供証明書・請求書の発行支援", "保健記録の整備"],
         recommended: true,
       },
       {
@@ -230,12 +221,6 @@ export const proskuCopy: Record<Lang, ProskuCopy> = {
       { icon: "ri-bill-line", title: "Certificates of service and invoices for parents", desc: "We help prepare the certificates and invoices your preschool issues in its own name." },
       { icon: "ri-mail-check-line", title: "Reports to owners in English", desc: "We summarize progress and the decisions we need from you, in English." },
     ],
-    strengthsLabel: "Our Strengths",
-    strengthsTitle: "Who handles your work",
-    strengths: [
-      { icon: "ri-nurse-line", title: "A licensed nurse on our team", desc: "We also handle health records such as daily health checks, infectious illness and allergies." },
-      { icon: "ri-building-2-line", title: "Hands-on experience at an English-language preschool", desc: "Three years handling operations admin and on-site inspections at an English-language preschool in Tokyo." },
-    ],
     pricingLabel: "Pricing",
     pricingTitle: "Pricing",
     plans: [
@@ -256,7 +241,7 @@ export const proskuCopy: Record<Lang, ProskuCopy> = {
         unit: "/ month",
         note: "excl. tax",
         desc: "For preschools that want inspections and notifications covered too.",
-        features: ["Everything in Light", "On-site inspection prep", "Operation reports and notifications prep", "Support issuing service certificates and invoices", "Health records upkeep (licensed nurse)"],
+        features: ["Everything in Light", "On-site inspection prep", "Operation reports and notifications prep", "Support issuing service certificates and invoices", "Health records upkeep"],
         recommended: true,
       },
       {

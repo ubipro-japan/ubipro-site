@@ -348,33 +348,6 @@ export default function ProskuPage() {
         </div>
       </section>
 
-      {/* Strengths */}
-      <section className="bg-[#E4F7EE] py-24 md:py-32">
-        <div className="max-w-[1100px] mx-auto px-6 md:px-10">
-          <Reveal>
-            <div className="text-center">
-              <Eyebrow>{t.strengthsLabel}</Eyebrow>
-              <h2 className={`${H2} mt-5`}>{t.strengthsTitle}</h2>
-            </div>
-          </Reveal>
-          <div className="mt-12 grid md:grid-cols-2 gap-5">
-            {t.strengths.map((s, i) => (
-              <Reveal key={s.title} delay={i * 120}>
-                <article className="h-full flex gap-5 rounded-3xl bg-white p-7 md:p-8">
-                  <div className={`w-14 h-14 rounded-2xl ${i ? "bg-[#FFC845] text-[#1F2350]" : "bg-[#17A99A] text-white"} flex items-center justify-center flex-shrink-0`}>
-                    <i className={`${s.icon} text-2xl`} />
-                  </div>
-                  <div>
-                    <h3 className="text-lg md:text-xl font-bold leading-snug">{s.title}</h3>
-                    <p className="mt-3 text-sm md:text-base text-[#1F2350]/75 leading-relaxed">{s.desc}</p>
-                  </div>
-                </article>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* Pricing */}
       <section id="pricing" className="bg-[#FFF2DE] py-24 md:py-32 scroll-mt-24">
         <div className="max-w-[1200px] mx-auto px-6 md:px-10">

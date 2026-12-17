@@ -70,7 +70,6 @@ export interface OfferCopy {
   servicesLabel: string;
   servicesTitle: string;
   services: Card[];
-  strengths: Card[];
 
   offerLabel: string;
   offerTitle: string;
@@ -272,10 +271,6 @@ export const offerCopy: Record<Lang, OfferCopy> = {
       { icon: "ri-bill-line", title: "提供証明書・請求書の準備", desc: "施設名義で発行する提供証明書と請求書の作成事務を支援します。" },
       { icon: "ri-mail-check-line", title: "オーナーへの英語での報告", desc: "進み具合と、判断していただきたい点を英語でまとめます。" },
     ],
-    strengths: [
-      { icon: "ri-nurse-line", title: "看護師資格をもつスタッフが担当", desc: "健康観察・感染症・アレルギーなど、保健まわりの記録にも対応します。" },
-      { icon: "ri-building-2-line", title: "英語系認可外保育施設での実務経験", desc: "都内の英語系認可外保育施設で3年間、運営事務と立入調査対応を担当しました。" },
-    ],
 
     offerLabel: "Special Offer",
     offerTitle: "このページからのお申し込みは初回10%オフ",
@@ -297,7 +292,7 @@ export const offerCopy: Record<Lang, OfferCopy> = {
         unit: "円〜（初月）",
         note: "税別",
         desc: "立入調査や届出まで、行政事務をまとめて任せたい園に。",
-        features: ["立入調査の準備", "運営状況報告・届出の準備", "提供証明書・請求書の発行支援", "保健記録の整備（看護師資格をもつスタッフ）"],
+        features: ["立入調査の準備", "運営状況報告・届出の準備", "提供証明書・請求書の発行支援", "保健記録の整備"],
         recommended: true,
       },
     ],
@@ -511,10 +506,6 @@ export const offerCopy: Record<Lang, OfferCopy> = {
       { icon: "ri-bill-line", title: "Certificates of service and invoices", desc: "We help prepare the certificates and invoices your preschool issues in its own name." },
       { icon: "ri-mail-check-line", title: "Reports to owners in English", desc: "We summarize progress and the decisions we need from you, in English." },
     ],
-    strengths: [
-      { icon: "ri-nurse-line", title: "A licensed nurse on our team", desc: "We also handle health records such as daily health checks, infectious illness and allergies." },
-      { icon: "ri-building-2-line", title: "Hands-on preschool experience", desc: "Three years handling operations admin and on-site inspections at an English-language preschool in Tokyo." },
-    ],
 
     offerLabel: "Special Offer",
     offerTitle: "10% off your first payment when you apply from this page",
@@ -536,7 +527,7 @@ export const offerCopy: Record<Lang, OfferCopy> = {
         unit: "(first month)",
         note: "excl. tax",
         desc: "For preschools that want inspections and notifications covered too.",
-        features: ["On-site inspection prep", "Operation reports and notifications prep", "Support issuing service certificates and invoices", "Health records upkeep (licensed nurse)"],
+        features: ["On-site inspection prep", "Operation reports and notifications prep", "Support issuing service certificates and invoices", "Health records upkeep"],
         recommended: true,
       },
     ],
