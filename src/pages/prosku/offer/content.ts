@@ -334,7 +334,7 @@ export const offerCopy: Record<Lang, OfferCopy> = {
     ],
 
     formLabel: "Free Consultation",
-    formTitle: "無料30分オンライン相談",
+    formTitle: "無料30分\u200Bオンライン相談",
     formLead: "現状をうかがい、何から始めるとよいかを日本語・英語でご提案します。",
     formSubmit: "無料相談を申し込む",
   },

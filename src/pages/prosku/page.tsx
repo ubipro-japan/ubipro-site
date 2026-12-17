@@ -1,9 +1,10 @@
-import { useEffect, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import Header from "@/pages/home/components/Header";
 import Footer from "@/pages/home/components/Footer";
 import { proskuCopy, type Lang } from "@/pages/prosku/content";
 import { Reveal } from "@/pages/prosku/offer/motion";
+import { useBudoux } from "@/pages/prosku/budoux";
 
 const SUBMIT_URL = "https://api.web3forms.com/submit";
 // Web3Forms access key registered to prosku_info@ubipro.net.
@@ -163,9 +164,11 @@ export default function ProskuPage() {
   };
 
   const isEn = lang === "en";
+  const mainRef = useRef<HTMLElement>(null);
+  useBudoux(mainRef, !isEn);
 
   return (
-    <main lang={lang} className={`min-h-screen bg-white text-[#1F2350] ${isEn ? "" : "lp-ja"}`}>
+    <main ref={mainRef} lang={lang} className={`min-h-screen bg-white text-[#1F2350] ${isEn ? "" : "lp-ja"}`}>
       <Header />
 
       {/* Hero */}
@@ -391,8 +394,8 @@ export default function ProskuPage() {
                         {p.recommended && (
                           <span className="absolute -top-3 left-7 whitespace-nowrap rounded-full bg-[#FF6F61] px-3 py-1 text-xs font-bold text-white">{t.recommendedLabel}</span>
                         )}
-                        <div className="flex items-center justify-between gap-3">
-                          <div className="text-xl font-bold">{p.name}</div>
+                        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+                          <div className="whitespace-nowrap text-xl font-bold">{p.name}</div>
                           {p.tag && <span className={`shrink-0 whitespace-nowrap rounded-full px-3 py-1 text-xs font-bold ${ACCENTS[[2, 0, 3][i]].bg} ${ACCENTS[[2, 0, 3][i]].fg}`}>{p.tag}</span>}
                         </div>
                         <div className="mt-5 flex items-baseline flex-wrap gap-x-1.5">

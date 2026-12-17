@@ -182,7 +182,10 @@ section[id] {
   line-break: strict;
   text-wrap: pretty;
 }
-.lp-ja :is(p, h1, h2, h3, li, span, div) {
+.lp-ja :is(p, h1, h2, h3, li, span, div, a, button, label) {
+  /* Safari/Firefox: break only at BudouX phrase boundaries (see src/pages/prosku/budoux.ts) */
+  word-break: keep-all;
+  /* Chrome/Edge: built-in phrase breaking */
   word-break: auto-phrase;
   overflow-wrap: anywhere;
 }

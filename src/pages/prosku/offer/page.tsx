@@ -1,9 +1,10 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useSearchParams } from "react-router-dom";
 import { type Lang } from "@/pages/prosku/content";
 import { offerCopy } from "@/pages/prosku/offer/content";
 import { CountUp, Reveal } from "@/pages/prosku/offer/motion";
 import ConsultWizard from "@/pages/prosku/offer/ConsultWizard";
+import { useBudoux } from "@/pages/prosku/budoux";
 import TermsPage from "@/pages/legal/Terms";
 import PrivacyPage from "@/pages/legal/Privacy";
 import { useInView } from "@/pages/prosku/offer/useInView";
@@ -303,6 +304,9 @@ export default function ProskuOfferPage() {
     };
   }, [lang]);
 
+  const mainRef = useRef<HTMLElement>(null);
+  useBudoux(mainRef, !isEn);
+
   const changeLang = (l: Lang) => {
     const next = new URLSearchParams(params);
     if (l === "en") next.set("lang", "en");
@@ -311,7 +315,7 @@ export default function ProskuOfferPage() {
   };
 
   return (
-    <main lang={isEn ? "en" : "ja"} className={`min-h-screen overflow-x-clip bg-white text-[#1F2350] font-sans ${isEn ? "" : "lp-ja"}`}>
+    <main ref={mainRef} lang={isEn ? "en" : "ja"} className={`min-h-screen overflow-x-clip bg-white text-[#1F2350] font-sans ${isEn ? "" : "lp-ja"}`}>
       <LpHeader lang={lang} onLang={changeLang} cta={isEn ? "Free consultation" : "無料相談"} />
 
       {/* Hero */}
@@ -466,14 +470,16 @@ export default function ProskuOfferPage() {
                 {t.dataList.map((d) => {
                   const written = d.kind === "文書指摘" || d.kind === "Written";
                   return (
-                    <li key={d.text} className="flex items-center gap-4 rounded-2xl bg-[#F6F7FD] px-4 py-3">
-                      <span className={`text-3xl font-extrabold w-14 text-right shrink-0 tabular-nums ${written ? "text-[#E85547]" : "text-[#4A4FC4]"}`}>
+                    <li key={d.text} className="flex items-center gap-3 md:gap-4 rounded-2xl bg-[#F6F7FD] px-4 py-3">
+                      <span className={`text-2xl md:text-3xl font-extrabold w-11 md:w-14 text-right shrink-0 tabular-nums ${written ? "text-[#E85547]" : "text-[#4A4FC4]"}`}>
                         <CountUp value={Number(d.count)} duration={1000} />
                       </span>
-                      <span className="text-sm md:text-base leading-snug flex-1">{d.text}</span>
-                      <span className={`shrink-0 rounded-full px-3 py-1 text-[11px] font-bold ${written ? "bg-[#FFEDEB] text-[#E85547]" : "bg-[#EEF0FF] text-[#4A4FC4]"}`}>
-                        {d.kind}
-                      </span>
+                      <div className="flex-1 min-w-0 flex flex-col items-start gap-1.5 md:flex-row md:items-center md:gap-4">
+                        <span className="text-sm md:text-base leading-snug md:flex-1">{d.text}</span>
+                        <span className={`shrink-0 whitespace-nowrap rounded-full px-3 py-1 text-[11px] font-bold ${written ? "bg-[#FFEDEB] text-[#E85547]" : "bg-[#EEF0FF] text-[#4A4FC4]"}`}>
+                          {d.kind}
+                        </span>
+                      </div>
                     </li>
                   );
                 })}

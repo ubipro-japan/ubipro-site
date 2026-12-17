@@ -80,7 +80,7 @@ export interface ProskuCopy {
 export const proskuCopy: Record<Lang, ProskuCopy> = {
   ja: {
     breadcrumb: "PROSKU",
-    eyebrow: "PROSKU / インターナショナルプリスクール向け行政事務サポート",
+    eyebrow: "PROSKU / インターナショナルプリスクール向け\u200B行政事務サポート",
     heroTitle: "日本の行政事務を\n英語でわかる形に",
     heroLead: "立入調査・届出・毎月の記録を整え、進み具合を英語でご報告します。",
     ctaConsult: "無料30分オンライン相談",
@@ -99,7 +99,7 @@ export const proskuCopy: Record<Lang, ProskuCopy> = {
       "令和6年10月から、認可外保育施設の保育料が無償化の対象となるには「認可外保育施設指導監督基準を満たす旨の証明書」が必要です。",
       "証明書がない施設に通う家庭は、原則として無償化を受けられません。",
     ],
-    whyFigureLabel: "江東区にお住まいの場合の上限（国＋区）",
+    whyFigureLabel: "江東区にお住まいの場合の上限\u200B（国＋区）",
     whyFigures: [
       { age: "3〜5歳", value: "77,000" },
       { age: "0〜2歳", value: "80,000" },
@@ -154,7 +154,7 @@ export const proskuCopy: Record<Lang, ProskuCopy> = {
     planCompare: "ライトは期限のお知らせ・記録の点検・英語での報告までです。立入調査や届出の準備を一緒に進めるのは、スタンダードからです。",
     entryLabel: "まずはここから",
     formLabel: "Free Consultation",
-    formTitle: "無料30分オンライン相談",
+    formTitle: "無料30分\u200Bオンライン相談",
     formLead: "現状をうかがい、何から始めるとよいかを日本語・英語でご提案します。",
     form: {
       name: "お名前",
