@@ -81,7 +81,7 @@ export const proskuCopy: Record<Lang, ProskuCopy> = {
   ja: {
     breadcrumb: "PROSKU",
     eyebrow: "PROSKU / インターナショナルプリスクール向け\u200B行政事務サポート",
-    heroTitle: "日本の行政事務を\n英語でわかる形に",
+    heroTitle: "プリスクールの行政事務を\n英語でわかる形に",
     heroLead: "立入調査・届出・毎月の記録を整え、進み具合を英語でご報告します。",
     ctaConsult: "無料30分オンライン相談",
     ctaPricing: "料金を見る",
@@ -186,7 +186,7 @@ export const proskuCopy: Record<Lang, ProskuCopy> = {
   en: {
     breadcrumb: "PROSKU",
     eyebrow: "PROSKU / Japanese Compliance Admin for International Preschools",
-    heroTitle: "Japanese government paperwork, made clear in English.",
+    heroTitle: "Your preschool's Japanese paperwork, made clear in English",
     heroLead: "We help with inspections, notifications and monthly records, and report to you in English.",
     ctaConsult: "Free 30-min online consultation",
     ctaPricing: "See pricing",

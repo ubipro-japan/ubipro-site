@@ -200,7 +200,7 @@ export default function ProskuPage() {
           <div className="mt-10 md:mt-14 grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
             <div className="lg:col-span-6 ubi-fade-up">
               <Eyebrow light>{t.eyebrow}</Eyebrow>
-              <h1 className="mt-6 font-sans font-extrabold text-white leading-[1.2] tracking-tight whitespace-pre-line text-[30px] sm:text-5xl lg:text-6xl xl:text-7xl">
+              <h1 className={`mt-6 font-sans font-extrabold text-white leading-[1.2] tracking-tight whitespace-pre-line [text-wrap:balance] ${isEn ? "text-[30px] sm:text-5xl lg:text-[44px] xl:text-[52px]" : "text-[30px] sm:text-5xl lg:text-[52px] xl:text-7xl"}`}>
                 {t.heroTitle}
               </h1>
               <p className="mt-6 max-w-[560px] text-[15px] md:text-lg text-white/90 leading-relaxed">{t.heroLead}</p>
