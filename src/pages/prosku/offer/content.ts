@@ -82,8 +82,13 @@ export interface OfferCopy {
     unit: string;
     note: string;
     desc: string;
+    tag?: string;
+    features?: string[];
+    recommended?: boolean;
   }[];
   offerTerms: string[];
+  recommendedLabel: string;
+  entryLabel: string;
 
   flowLabel: string;
   flowTitle: string;
@@ -110,7 +115,7 @@ export const offerCopy: Record<Lang, OfferCopy> = {
       "英語で運営するプリスクールの、立入調査・届出・毎月の記録。日本の行政事務を整えるお手伝いをし、進み具合を英語でご報告します。",
     ctaConsult: "無料相談をはじめる（1分）",
     ctaOffer: "料金を見る",
-    heroChips: ["英語でご報告", "看護師資格をもつスタッフ", "事務歴10年以上"],
+    heroChips: ["英語でご報告", "事務歴10年以上"],
 
     realityLabel: "The Reality",
     realityTitle: "英語で運営するスクールが抱えやすい負担",
@@ -285,25 +290,31 @@ export const offerCopy: Record<Lang, OfferCopy> = {
         desc: "書類・記録・スケジュールを確認し、足りない点と優先順位をまとめます。",
       },
       {
-        name: "年間運営事務",
+        name: "スタンダード",
+        tag: "準備まで伴走型",
         regular: "月150,000円〜",
         offer: "135,000",
         unit: "円〜（初月）",
-        note: "税別・規模により見積もり",
-        desc: "行政スケジュール管理から毎月の記録、英語での報告まで継続して支援します。",
+        note: "税別",
+        desc: "立入調査や届出まで、行政事務をまとめて任せたい園に。",
+        features: ["立入調査の準備", "運営状況報告・届出の準備", "提供証明書・請求書の発行支援", "保健記録の整備（看護師資格をもつスタッフ）"],
+        recommended: true,
       },
     ],
     offerTerms: [
       "2027年2月28日までに、このページのフォームから無料相談をお申し込みいただき、その後ご契約いただいた方が対象です。",
-      "割引は初回のお支払い1回分（準備診断の料金、または年間運営事務の初月分）に適用します。",
+      "割引は初回のお支払い1回分（準備診断の料金、またはスタンダードの初月分）に適用します。",
+      "月額は目安です。園児数・園数とお任せいただく範囲により、ご相談のうえお見積もりします。",
     ],
+    recommendedLabel: "おすすめ",
+    entryLabel: "まずはここから",
 
     flowLabel: "Getting Started",
     flowTitle: "はじめ方",
     flow: [
       { icon: "ri-video-chat-line", title: "無料30分オンライン相談", desc: "現状とお困りごとをうかがいます。日本語・英語どちらでも。" },
       { icon: "ri-survey-line", title: "準備診断", desc: "書類と記録を確認し、足りない点と優先順位をお渡しします。" },
-      { icon: "ri-loop-right-line", title: "年間運営事務スタート", desc: "毎月の記録と行政スケジュールを、英語の報告つきで支援します。" },
+      { icon: "ri-loop-right-line", title: "スタンダードのスタート", desc: "毎月の記録と行政スケジュールを、英語の報告つきで支援します。" },
     ],
 
     faqLabel: "FAQ",
@@ -343,7 +354,7 @@ export const offerCopy: Record<Lang, OfferCopy> = {
       "Inspections, notifications and monthly records for your English-language Ninkagai (non-accredited) childcare facility: PROSKU helps keep the Japanese government paperwork in order and reports to you in English.",
     ctaConsult: "Start your free consultation (1 min)",
     ctaOffer: "See pricing",
-    heroChips: ["Reports in English", "A licensed nurse on our team", "10+ years in admin"],
+    heroChips: ["Reports in English", "10+ years in admin"],
 
     realityLabel: "The Reality",
     realityTitle: "The load English-language preschools carry",
@@ -518,25 +529,31 @@ export const offerCopy: Record<Lang, OfferCopy> = {
         desc: "We review your documents, records and schedule, and summarize gaps and priorities.",
       },
       {
-        name: "Annual Compliance Admin",
+        name: "Standard",
+        tag: "Hands-on prep",
         regular: "From ¥150,000 / month",
         offer: "From ¥135,000",
         unit: "(first month)",
-        note: "excl. tax · quoted based on preschool size",
-        desc: "Ongoing support, from the compliance calendar to monthly records and English reports.",
+        note: "excl. tax",
+        desc: "For preschools that want inspections and notifications covered too.",
+        features: ["On-site inspection prep", "Operation reports and notifications prep", "Support issuing service certificates and invoices", "Health records upkeep (licensed nurse)"],
+        recommended: true,
       },
     ],
     offerTerms: [
       "Applies when you request a consultation through the form on this page by February 28, 2027, and then sign up.",
-      "The discount applies to your first payment only (the Readiness Review fee, or the first month of Annual Compliance Admin).",
+      "The discount applies to your first payment only (the Readiness Review fee, or the first month of Standard).",
+      "Monthly fees are estimates. We quote after a consultation, based on enrollment, number of preschools and scope.",
     ],
+    recommendedLabel: "Recommended",
+    entryLabel: "Start here",
 
     flowLabel: "Getting Started",
     flowTitle: "How to get started",
     flow: [
       { icon: "ri-video-chat-line", title: "Free 30-min online consultation", desc: "Tell us where things stand and what worries you, in English or Japanese." },
       { icon: "ri-survey-line", title: "Readiness Review", desc: "We check your documents and records, and give you a list of gaps and priorities." },
-      { icon: "ri-loop-right-line", title: "Annual Compliance Admin", desc: "Ongoing support for records and deadlines, with reports in English." },
+      { icon: "ri-loop-right-line", title: "Standard plan begins", desc: "Ongoing support for records and deadlines, with reports in English." },
     ],
 
     faqLabel: "FAQ",

@@ -700,16 +700,33 @@ export default function ProskuOfferPage() {
           <div className="mt-12 grid md:grid-cols-2 gap-6">
             {t.plans.map((p, i) => (
               <Reveal key={p.name} delay={i * 150} from="zoom">
-                <article className="relative h-full rounded-3xl bg-white p-8 md:p-10 flex flex-col shadow-[0_24px_50px_-28px_rgba(31,35,80,0.4)] hover:-translate-y-1 transition duration-300">
-                  <div className={`w-12 h-1.5 rounded-full ${i ? "bg-[#5A5FD6]" : "bg-[#17A99A]"}`} />
-                  <div className="mt-4 text-xl font-bold">{p.name}</div>
+                <article
+                  className={`relative h-full rounded-3xl bg-white p-8 md:p-10 flex flex-col shadow-[0_24px_50px_-28px_rgba(31,35,80,0.4)] hover:-translate-y-1 transition duration-300 ${
+                    p.recommended ? "ring-2 ring-[#FF6F61]" : ""
+                  }`}
+                >
+                  {p.recommended && (
+                    <span className="absolute -top-3 left-8 whitespace-nowrap rounded-full bg-[#FF6F61] px-3 py-1 text-xs font-bold text-white">{t.recommendedLabel}</span>
+                  )}
+                  {!p.recommended && <span className="text-xs font-bold text-[#12897C]">{t.entryLabel}</span>}
+                  <div className={`${p.recommended ? "" : "mt-1"} text-xl font-bold`}>{p.name}</div>
                   <div className="mt-5 text-sm text-[#1F2350]/45 line-through">{p.regular}</div>
                   <div className="mt-1 flex items-baseline flex-wrap gap-x-1.5">
-                    <span className="text-4xl md:text-5xl font-extrabold text-[#E85547]">{p.offer}</span>
+                    <span className="whitespace-nowrap text-4xl md:text-5xl font-extrabold text-[#E85547]">{p.offer}</span>
                     {p.unit && <span className="text-sm font-semibold">{p.unit}</span>}
                   </div>
                   <div className="mt-2 text-xs text-[#1F2350]/55">{p.note}</div>
                   <p className="mt-6 pt-6 border-t border-[#F0F1FA] text-sm md:text-base text-[#1F2350]/75 leading-relaxed">{p.desc}</p>
+                  {p.features && (
+                    <ul className="mt-4 space-y-2.5">
+                      {p.features.map((f) => (
+                        <li key={f} className="flex items-start gap-2 text-sm leading-relaxed text-[#1F2350]/85">
+                          <i className="ri-check-line text-base leading-5 text-[#FF6F61]" />
+                          {f}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </article>
               </Reveal>
             ))}

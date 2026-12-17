@@ -41,7 +41,14 @@ export interface ProskuCopy {
     unit: string;
     note: string;
     desc: string;
+    tag?: string;
+    features?: string[];
+    recommended?: boolean;
   }[];
+  pricingNote: string;
+  recommendedLabel: string;
+  planCompare: string;
+  entryLabel: string;
   formLabel: string;
   formTitle: string;
   formLead: string;
@@ -77,7 +84,7 @@ export const proskuCopy: Record<Lang, ProskuCopy> = {
   ja: {
     breadcrumb: "PROSKU",
     eyebrow: "PROSKU / インターナショナルプリスクール向け行政事務サポート",
-    heroTitle: "日本の行政事務を、\n英語でわかる形に。",
+    heroTitle: "日本の行政事務を\n英語でわかる形に",
     heroLead: "立入調査・届出・毎月の記録を整え、進み具合を英語でご報告します。",
     ctaConsult: "無料30分オンライン相談",
     ctaPricing: "料金を見る",
@@ -122,8 +129,39 @@ export const proskuCopy: Record<Lang, ProskuCopy> = {
     pricingTitle: "料金",
     plans: [
       { name: "準備診断", price: "50,000", unit: "円", note: "税別・1回", desc: "書類・記録・スケジュールを確認し、足りない点と優先順位をまとめます。" },
-      { name: "年間運営事務", price: "150,000", unit: "円〜 / 月", note: "税別・規模により見積もり", desc: "行政スケジュール管理から毎月の記録、英語での報告まで継続して支援します。" },
+      {
+        name: "ライト",
+        tag: "見守り型",
+        price: "65,000",
+        unit: "円〜 / 月",
+        note: "税別",
+        desc: "まずは期限と記録の管理から任せたい園に。",
+        features: ["年間の行政スケジュール管理", "毎月の記録の点検", "英語での月次報告"],
+      },
+      {
+        name: "スタンダード",
+        tag: "準備まで伴走型",
+        price: "150,000",
+        unit: "円〜 / 月",
+        note: "税別",
+        desc: "立入調査や届出まで、行政事務をまとめて任せたい園に。",
+        features: ["ライトの内容すべて", "立入調査の準備", "運営状況報告・届出の準備", "提供証明書・請求書の発行支援", "保健記録の整備（看護師資格をもつスタッフ）"],
+        recommended: true,
+      },
+      {
+        name: "フルサポート",
+        tag: "複数園・法人向け",
+        price: "250,000",
+        unit: "円〜 / 月",
+        note: "税別",
+        desc: "複数園や法人全体の行政事務を任せたい方に。",
+        features: ["スタンダードの内容すべて", "複数園への対応", "月1回の運営会議への同席", "担当者2名体制"],
+      },
     ],
+    pricingNote: "月額は目安です。園児数・園数とお任せいただく範囲により、ご相談のうえお見積もりします。",
+    recommendedLabel: "おすすめ",
+    planCompare: "ライトは期限のお知らせ・記録の点検・英語での報告までです。立入調査や届出の準備を一緒に進めるのは、スタンダードからです。",
+    entryLabel: "まずはここから",
     formLabel: "Free Consultation",
     formTitle: "無料30分オンライン相談",
     formLead: "現状をうかがい、何から始めるとよいかを日本語・英語でご提案します。",
@@ -202,8 +240,39 @@ export const proskuCopy: Record<Lang, ProskuCopy> = {
     pricingTitle: "Pricing",
     plans: [
       { name: "Readiness Review", price: "¥50,000", unit: "", note: "excl. tax · one-time", desc: "We review your documents, records and schedule, and summarize gaps and priorities." },
-      { name: "Annual Compliance Admin", price: "From ¥150,000", unit: "/ month", note: "excl. tax · quoted based on preschool size", desc: "Ongoing support, from the compliance calendar to monthly records and English reports." },
+      {
+        name: "Light",
+        tag: "Monitoring",
+        price: "From ¥65,000",
+        unit: "/ month",
+        note: "excl. tax",
+        desc: "For preschools that want deadlines and records handled first.",
+        features: ["Annual compliance calendar", "Monthly record checks", "Monthly report in English"],
+      },
+      {
+        name: "Standard",
+        tag: "Hands-on prep",
+        price: "From ¥150,000",
+        unit: "/ month",
+        note: "excl. tax",
+        desc: "For preschools that want inspections and notifications covered too.",
+        features: ["Everything in Light", "On-site inspection prep", "Operation reports and notifications prep", "Support issuing service certificates and invoices", "Health records upkeep (licensed nurse)"],
+        recommended: true,
+      },
+      {
+        name: "Full Support",
+        tag: "Multi-site groups",
+        price: "From ¥250,000",
+        unit: "/ month",
+        note: "excl. tax",
+        desc: "For groups that want admin covered across several preschools.",
+        features: ["Everything in Standard", "Support across multiple preschools", "Monthly operations meeting", "Two dedicated staff members"],
+      },
     ],
+    pricingNote: "Monthly fees are estimates. We quote after a consultation, based on enrollment, number of preschools and scope.",
+    recommendedLabel: "Recommended",
+    planCompare: "Light covers deadline alerts, record checks and English reports. Hands-on prep for inspections and notifications starts with Standard.",
+    entryLabel: "Start here",
     formLabel: "Free Consultation",
     formTitle: "Free 30-minute online consultation",
     formLead: "Tell us where you are, and we will suggest where to start, in English or Japanese.",
