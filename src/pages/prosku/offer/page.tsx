@@ -230,12 +230,12 @@ function AnimatedReport({ t }: { t: (typeof offerCopy)["ja"] }) {
   const { ref, inView } = useInView<HTMLDivElement>(0.35);
   return (
     <div ref={ref} className="rounded-3xl bg-white shadow-[0_30px_70px_-30px_rgba(61,65,168,0.45)] overflow-hidden">
-      <div className="flex items-center justify-between bg-[#5A5FD6] px-6 py-4">
-        <div className="flex items-center gap-2 text-white">
-          <i className="ri-mail-open-line text-lg" />
-          <span className="font-sans text-base font-bold">{t.reportTitle}</span>
+      <div className="flex items-center justify-between gap-3 bg-[#5A5FD6] px-6 py-4">
+        <div className="flex min-w-0 items-center gap-2 text-white">
+          <i className="ri-mail-open-line text-lg shrink-0" />
+          <span className="min-w-0 font-sans text-base font-bold leading-snug">{t.reportTitle}</span>
         </div>
-        <span className="rounded-full bg-[#FFC845] text-[#1F2350] px-3 py-0.5 text-[10px] font-extrabold tracking-wider">{t.reportTag}</span>
+        <span className="shrink-0 whitespace-nowrap rounded-full bg-[#FFC845] text-[#1F2350] px-3 py-0.5 text-[10px] font-extrabold tracking-wider">{t.reportTag}</span>
       </div>
       <div className="px-6 py-5" lang="en">
         <div className="text-xs text-[#1F2350]/50">{t.reportMeta}</div>
