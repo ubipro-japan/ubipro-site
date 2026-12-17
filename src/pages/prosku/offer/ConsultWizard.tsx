@@ -1,6 +1,6 @@
 import { useState, type FormEvent, type ReactNode } from "react";
 import { proskuCopy, type Lang } from "@/pages/prosku/content";
-import { post } from "@/pages/prosku/offer/leads";
+import { post, type LeadSource } from "@/pages/prosku/offer/leads";
 
 const TOTAL = 6;
 type Step = 1 | 2 | 3 | 4 | 5 | 6 | "done";
@@ -122,9 +122,16 @@ function OptionRow({ active, children, onClick, multi }: { active: boolean; chil
 interface Props {
   lang: Lang;
   onOpenLegal: (d: "terms" | "privacy") => void;
+  /** "lp" = sales-email LP (10% off), "site" = official /prosku page (no discount) */
+  source?: LeadSource;
 }
 
-export default function ConsultWizard({ lang, onOpenLegal }: Props) {
+const SITE_SUBJECT = {
+  partial: "【PROSKU】途中までの回答（メールアドレス取得）",
+  final: "【PROSKU】無料30分オンライン相談のお申し込み",
+};
+
+export default function ConsultWizard({ lang, onOpenLegal, source = "lp" }: Props) {
   const c = W[lang];
   const f = proskuCopy[lang].form;
   const isEn = lang === "en";
@@ -153,7 +160,7 @@ export default function ConsultWizard({ lang, onOpenLegal }: Props) {
     setBusy(true);
     setError("");
     try {
-      await post(payload);
+      await post(payload, source);
       setStep(next);
     } catch (err) {
       setError(`${f.errorGeneric} (${(err as Error)?.message || "network"})`);
@@ -170,7 +177,7 @@ export default function ConsultWizard({ lang, onOpenLegal }: Props) {
   const onEmail = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if ((new FormData(e.currentTarget).get("contact_alt") || "").toString().trim()) return;
-    send({ subject: c.partialSubject, step: "メールアドレスまで回答（お申し込み前）", ...answers() }, 6);
+    send({ subject: source === "site" ? SITE_SUBJECT.partial : c.partialSubject, step: "メールアドレスまで回答（お申し込み前）", ...answers() }, 6);
   };
 
   const onFinal = (e: FormEvent<HTMLFormElement>) => {
@@ -179,7 +186,7 @@ export default function ConsultWizard({ lang, onOpenLegal }: Props) {
     new FormData(e.currentTarget).forEach((v, k) => {
       if (v.toString().trim()) extra[k] = v.toString();
     });
-    send({ subject: c.finalSubject, step: "無料相談のお申し込み（全項目回答）", ...answers(), ...extra }, "done");
+    send({ subject: source === "site" ? SITE_SUBJECT.final : c.finalSubject, step: "無料相談のお申し込み（全項目回答）", ...answers(), ...extra }, "done");
   };
 
   const n = step === "done" ? TOTAL : step;

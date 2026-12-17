@@ -1,19 +1,11 @@
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import Header from "@/pages/home/components/Header";
 import Footer from "@/pages/home/components/Footer";
 import { proskuCopy, type Lang } from "@/pages/prosku/content";
 import { Reveal } from "@/pages/prosku/offer/motion";
 import { useBudoux } from "@/pages/prosku/budoux";
-
-const SUBMIT_URL = "https://api.web3forms.com/submit";
-// Web3Forms access key registered to prosku_info@ubipro.net.
-// Web3Forms delivers each key's submissions to the email it was registered with,
-// so this must be a separate key from the main contact form.
-const PROSKU_WEB3FORMS_ACCESS_KEY = "6e101580-8e00-41c1-953d-bc3e1a29f74f";
-
-const inputClass =
-  "w-full h-12 px-4 rounded-xl border border-[#1F2350]/15 bg-white text-sm text-[#1F2350] focus:outline-none focus:border-[#5A5FD6] focus:ring-2 focus:ring-[#5A5FD6]/25";
+import ConsultWizard from "@/pages/prosku/offer/ConsultWizard";
 
 // Same palette as the PROSKU sales LP (/prosku-offer).
 // indigo #5A5FD6 / coral #FF6F61 / sun #FFC845 / teal #17A99A / ink #1F2350
@@ -73,11 +65,6 @@ export default function ProskuPage() {
   const [params, setParams] = useSearchParams();
   const lang: Lang = params.get("lang") === "en" ? "en" : "ja";
   const t = proskuCopy[lang];
-  const f = t.form;
-
-  const [submitting, setSubmitting] = useState(false);
-  const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
-  const [formError, setFormError] = useState("");
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "auto" });
@@ -95,73 +82,9 @@ export default function ProskuPage() {
     if (l === "en") next.set("lang", "en");
     else next.delete("lang");
     setParams(next, { replace: true });
-    setStatus("idle");
   };
 
-  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const formEl = event.currentTarget;
-    const formData = new FormData(formEl);
 
-    // Honeypot
-    if ((formData.get("contact_alt") || "").toString().trim()) {
-      setStatus("success");
-      formEl.reset();
-      return;
-    }
-    formData.delete("contact_alt");
-
-    setSubmitting(true);
-    setStatus("idle");
-    setFormError("");
-
-    if (!PROSKU_WEB3FORMS_ACCESS_KEY) {
-      setStatus("error");
-      setFormError(f.errorGeneric);
-      setSubmitting(false);
-      return;
-    }
-
-    try {
-      const payload: Record<string, string> = {
-        access_key: PROSKU_WEB3FORMS_ACCESS_KEY,
-        subject: "【PROSKU】無料30分オンライン相談のお申し込み",
-        from_name: "UbiPro Website (PROSKU)",
-        page_language: lang === "en" ? "English" : "日本語",
-      };
-      const topics = formData.getAll("topics").map((v) => v.toString());
-      formData.delete("topics");
-      formData.forEach((value, key) => {
-        payload[key] = value.toString();
-      });
-      if (topics.length) payload.topics = topics.join(" / ");
-      if (payload.email) payload.replyto = payload.email;
-
-      const response = await fetch(SUBMIT_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(payload),
-      });
-      let parsed: { success?: boolean; message?: string } = {};
-      try {
-        parsed = JSON.parse(await response.text());
-      } catch {
-        // keep empty
-      }
-      if (response.ok && parsed?.success) {
-        setStatus("success");
-        formEl.reset();
-      } else {
-        setStatus("error");
-        setFormError(parsed?.message ? `${f.errorGeneric} (${parsed.message})` : f.errorGeneric);
-      }
-    } catch (err) {
-      setStatus("error");
-      setFormError(`${f.errorNetwork} (${(err as Error)?.message || "network"})`);
-    } finally {
-      setSubmitting(false);
-    }
-  };
 
   const isEn = lang === "en";
   const mainRef = useRef<HTMLElement>(null);
@@ -451,135 +374,12 @@ export default function ProskuPage() {
           </Reveal>
 
           <div className="lg:col-span-7">
-            <form onSubmit={handleSubmit} id="prosku-consult-form" className="rounded-[32px] bg-white p-6 md:p-10 shadow-[0_30px_60px_-30px_rgba(31,35,80,0.35)]">
-              <input
-                type="text"
-                name="contact_alt"
-                tabIndex={-1}
-                autoComplete="off"
-                aria-hidden="true"
-                readOnly
-                className="contact-alt-field"
-              />
-
-              <div className="grid sm:grid-cols-2 gap-5">
-                <label className="block">
-                  <span className="block text-sm font-bold text-[#1F2350]/80 mb-2">
-                    {f.name} <span className="text-[#E85547]">*</span>
-                  </span>
-                  <input type="text" name="name" required maxLength={100} className={inputClass} />
-                </label>
-                <label className="block">
-                  <span className="block text-sm font-bold text-[#1F2350]/80 mb-2">
-                    {f.facility} <span className="text-[#E85547]">*</span>
-                  </span>
-                  <input type="text" name="facility" required maxLength={120} className={inputClass} />
-                </label>
-                <label className="block">
-                  <span className="block text-sm font-bold text-[#1F2350]/80 mb-2">
-                    {f.email} <span className="text-[#E85547]">*</span>
-                  </span>
-                  <input type="email" name="email" required maxLength={120} className={inputClass} placeholder="you@example.com" />
-                </label>
-                <label className="block">
-                  <span className="block text-sm font-bold text-[#1F2350]/80 mb-2">{f.phone}</span>
-                  <input type="tel" name="phone" maxLength={30} className={inputClass} />
-                </label>
-              </div>
-
-              <fieldset className="mt-5">
-                <legend className="block text-sm font-bold text-[#1F2350]/80 mb-2">{f.language}</legend>
-                <div className="flex gap-6">
-                  {[f.languageJa, f.languageEn].map((label, i) => (
-                    <label key={label} className="flex items-center gap-2 text-sm md:text-base text-[#1F2350] cursor-pointer">
-                      <input
-                        type="radio"
-                        name="consult_language"
-                        value={i === 0 ? "日本語" : "English"}
-                        defaultChecked={isEn ? i === 1 : i === 0}
-                        key={`${lang}-${i}`}
-                        className="w-4 h-4 accent-[#5A5FD6] cursor-pointer"
-                      />
-                      {label}
-                    </label>
-                  ))}
-                </div>
-              </fieldset>
-
-              <fieldset className="mt-5">
-                <legend className="block text-sm font-bold text-[#1F2350]/80 mb-2">{f.topics}</legend>
-                <div className="grid sm:grid-cols-2 gap-x-6 gap-y-2">
-                  {f.topicOptions.map((opt) => (
-                    <label key={opt} className="flex items-center gap-2 text-sm md:text-base text-[#1F2350] cursor-pointer">
-                      <input type="checkbox" name="topics" value={opt} className="w-4 h-4 accent-[#5A5FD6] cursor-pointer" />
-                      {opt}
-                    </label>
-                  ))}
-                </div>
-              </fieldset>
-
-              <label className="block mt-5">
-                <span className="block text-sm font-bold text-[#1F2350]/80 mb-2">{f.message}</span>
-                <textarea
-                  name="message"
-                  maxLength={1000}
-                  rows={5}
-                  className="w-full px-4 py-3 rounded-xl border border-[#1F2350]/15 bg-white text-sm text-[#1F2350] focus:outline-none focus:border-[#5A5FD6] focus:ring-2 focus:ring-[#5A5FD6]/25 resize-none"
-                  placeholder={f.messagePlaceholder}
-                />
-              </label>
-
-              <label className="flex items-start gap-3 mt-5 cursor-pointer">
-                <input type="checkbox" name="agree" required value="agreed" className="mt-1 w-4 h-4 accent-[#5A5FD6] cursor-pointer" />
-                <span className="text-xs md:text-sm text-[#1F2350]/75 leading-relaxed">
-                  {f.agreePrefix}
-                  <Link to="/terms" className="text-[#4A4FC4] underline cursor-pointer">{f.terms}</Link>
-                  {f.and}
-                  <Link to="/privacy" className="text-[#4A4FC4] underline cursor-pointer">{f.privacy}</Link>
-                  {f.agreeSuffix}
-                </span>
-              </label>
-
-              {status === "success" && (
-                <div className="mt-5 p-4 rounded-2xl bg-[#E4F7EE] border border-[#17A99A]/40 flex items-start gap-3">
-                  <i className="ri-check-double-line text-xl text-[#12897C] mt-0.5" />
-                  <div className="text-sm text-[#1F2350]">
-                    <div className="font-semibold">{f.success}</div>
-                    <div className="text-[#1F2350]/70 text-xs mt-1">{f.successSub}</div>
-                  </div>
-                </div>
-              )}
-
-              {status === "error" && (
-                <div className="mt-5 p-4 rounded-2xl bg-[#FFEDEB] border border-[#FF6F61]/40 flex items-start gap-3">
-                  <i className="ri-error-warning-line text-xl text-[#E85547] mt-0.5" />
-                  <div className="text-sm text-[#1F2350]">
-                    <div className="font-semibold">{f.errorTitle}</div>
-                    <div className="text-[#1F2350]/70 text-xs mt-1">{formError}</div>
-                  </div>
-                </div>
-              )}
-
-              <button
-                type="submit"
-                disabled={submitting}
-                className={`mt-8 w-full h-14 rounded-full font-bold text-sm md:text-base transition cursor-pointer whitespace-nowrap flex items-center justify-center gap-2 ${
-                  submitting ? "bg-[#FF6F61]/50 text-white cursor-not-allowed" : "bg-[#FF6F61] hover:bg-[#FF5A4A] text-white shadow-[0_12px_28px_-10px_rgba(255,111,97,0.9)]"
-                }`}
-              >
-                {submitting ? (
-                  <>
-                    <i className="ri-loader-4-line animate-spin" />
-                    {f.sending}
-                  </>
-                ) : (
-                  <>
-                    <i className="ri-send-plane-2-line" />
-                    {f.submit}
-                  </>
-                )}
-              </button>
-            </form>
+            <ConsultWizard
+              key={lang}
+              lang={lang}
+              source="site"
+              onOpenLegal={(d) => window.open(`/${d}`, "_blank", "noopener")}
+            />
           </div>
         </div>
       </section>
