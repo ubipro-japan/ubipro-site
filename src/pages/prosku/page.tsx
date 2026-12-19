@@ -306,7 +306,7 @@ export default function ProskuPage() {
                     <p className="text-sm md:text-base text-[#1F2350]/75 leading-relaxed md:border-l md:border-[#1F2350]/10 md:pl-8">{entry.desc}</p>
                   </article>
                 </Reveal>
-                <div className="mt-6 grid lg:grid-cols-3 gap-5">
+                <div className="mt-6 grid md:grid-cols-2 gap-5">
                   {monthly.map((p, i) => (
                     <Reveal key={p.name} delay={i * 120}>
                       <article
